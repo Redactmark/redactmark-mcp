@@ -22,7 +22,7 @@ Website and docs: https://redactmark.app/ai-tools/
 
 ## Set up
 
-Needs Node 20 or later and a Redactmark plan that includes AI tools (Pro monthly or yearly,
+Needs Node.js 22.13 or later and a Redactmark plan that includes AI tools (Pro monthly or yearly,
 or Lifetime). See [pricing](https://redactmark.app/pricing/).
 
 ```
