@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "redactmark",
+  "description": "Redactmark for AI tools: read, redact and check files without the AI seeing personal data or secrets.",
+  "owner": {
+    "name": "Redactmark",
+    "email": "support@redactmark.app",
+    "url": "https://redactmark.app"
+  },
+  "plugins": [
+    {
+      "name": "redactmark",
+      "source": "./",
+      "description": "Read, redact and check files without the AI seeing personal data or secrets. Runs locally; file contents never leave your computer.",
+      "version": "0.2.2",
+      "category": "security",
+      "homepage": "https://redactmark.app/ai-tools/"
+    }
+  ]
+}
