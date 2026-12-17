@@ -1,34 +1,22 @@
 ---
 name: redactmark
-description: Use when a task involves reading, summarizing, sharing or editing files that may hold personal data or secrets (contracts, letters, HR or medical records, bank statements, spreadsheets, logs, .env and config files), or when the user asks to redact, anonymize, mask or check a file. Explains how to use Redactmark's tools, and how to set them up if they aren't connected yet.
+description: Use when a task involves reading, summarizing, sharing or editing files that may hold personal data or secrets (contracts, letters, HR or medical records, bank statements, spreadsheets, logs, .env and config files), or when the user asks to redact, anonymize, mask or check a file. Explains how to use Redactmark's tools, and what to do when they aren't available.
 ---
 
 # Working with sensitive files through Redactmark
 
 Redactmark keeps personal data and secrets out of the conversation. Its tools run on the user's computer, read their files, and hand back text in which names, emails, phone numbers, SSNs and other IDs, card and bank numbers, addresses, dates of birth and API keys are replaced by placeholders such as `[NAME_1]`, `[EMAIL_2]` or `[SECRET_1]`. File contents never leave the computer.
 
-## First, check whether Redactmark is connected
+## First, check whether the Redactmark tools are available
 
 Look for tools named `read_sanitized_file`, `find_pii`, `redact_file` and `verify_redaction` (they may be prefixed with the server name `redactmark`).
 
 ### If the tools are missing
 
-Don't read the sensitive file yourself. Tell the user Redactmark isn't connected yet and how to add it:
+Don't open sensitive files in full yourself just because these tools aren't there. Tell the user that reading the file directly would put its personal data into the conversation, and offer safer ways forward:
 
-1. It needs Node.js 22.13 or later (https://nodejs.org) and a Redactmark plan: Pro, Lifetime or a 30-Day Pass (https://redactmark.app/pricing/).
-2. In a terminal (PowerShell on Windows, Terminal on Mac, any shell on Linux) they run:
-
-   ```
-   npx @redactmark/mcp setup
-   ```
-
-   It asks for the license key from the receipt email and the folders to protect, then adds Redactmark to Claude Code, Claude Desktop and the other AI apps it finds.
-3. In Claude Code they can instead install the plugin that includes the server: `/plugin install redactmark --marketplace Redactmark/redactmark-mcp`.
-4. Then they restart the app and ask: "Use Redactmark to list its placeholders."
-
-Full guide: https://redactmark.app/ai-tools/
-
-Only offer to run the setup command for them if they ask; it changes their app settings and needs their license key.
+- They can redact the file first in their browser at https://redactmark.app, which runs on their own device, and then share only the redacted copy.
+- Or they can paste just the parts you need, with names and numbers already removed.
 
 ### If the tools are there
 
