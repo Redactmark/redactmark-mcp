@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "redactmark": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@redactmark/mcp@0.2.2", "--root", "${user_config.folder}"],
+      "env": {
+        "REDACTMARK_LICENSE_KEY": "${user_config.license_key}"
+      }
+    }
+  }
+}

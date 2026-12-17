@@ -1,0 +1,61 @@
+# Redactmark for AI tools: software license
+
+Version 2026-12-13. Plain language, but binding.
+
+Copyright (c) 2026 Redactmark. All rights reserved, except as granted below.
+
+## 1. What you may do
+
+- **Read the source code**, and build and run it, to check what it does.
+- **Use the software** on computers you control, with a valid license key from a Redactmark
+  plan that includes it (a Pro plan, Lifetime or a 30-Day Pass), for as long as that plan is
+  active, or for ever for Lifetime.
+- **Change it for your own use** on those computers.
+
+## 2. What you may not do
+
+- Remove, bypass or weaken the license key check, or share a copy that does.
+- Sell, rent, sublicense or redistribute the software or a changed copy of it, or offer it
+  as a hosted service to others.
+- Share your license key beyond the number of devices your plan allows.
+- Remove this license, the copyright notice or the third-party notices.
+
+## 3. Your files stay yours
+
+The software runs on your computer. It does not send your files, their contents or anything
+about them to us or anyone else. It makes two kinds of network request, at most once a day
+each: the license check, which sends your key, our Polar organization ID and a device label
+(such as your computer's name) to Polar, our payment provider; and a version check, which
+asks the public npm registry for the newest version number and sends nothing about you.
+Setting REDACTMARK_NO_UPDATE_CHECK=1 turns the version check off. Without a key, and with
+the version check off, it makes no network requests at all.
+
+## 4. It is an assistant, not a guarantee
+
+Automatic finding can miss personal data and secrets, and can mark things that are not.
+Placeholders reduce what an AI app sees; they do not make an AI service safe for any
+particular data, and the software only protects files read through its own tools. You are
+responsible for what you let an AI app read, for what you share, and for reviewing every
+redacted file before you use it. It is not legal or compliance advice.
+
+## 5. No warranty
+
+The software is provided "as is", without warranty of any kind, express or implied,
+including fitness for a particular purpose and non-infringement.
+
+## 6. Limit of liability
+
+Our liability is limited as set out in the Redactmark Terms of Service
+(https://redactmark.app/terms/), which also apply to your use of this software.
+
+## 7. Ending
+
+This license ends automatically if you break it, or when your plan ends (except Lifetime).
+Sections 4 to 6 survive.
+
+## 8. Third-party software
+
+The software includes open-source packages under their own licenses, listed in
+THIRD_PARTY_NOTICES.md. Nothing here limits your rights under those licenses.
+
+Questions: support@redactmark.app

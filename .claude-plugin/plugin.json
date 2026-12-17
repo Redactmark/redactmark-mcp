@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "redactmark",
+  "displayName": "Redactmark",
+  "version": "0.2.2",
+  "description": "Read, redact and check files without the AI seeing personal data or secrets. Names, SSNs, emails, API keys and more come back as placeholders. Runs locally; file contents never leave your computer.",
+  "author": {
+    "name": "Redactmark",
+    "email": "support@redactmark.app",
+    "url": "https://redactmark.app"
+  },
+  "homepage": "https://redactmark.app/ai-tools/",
+  "icon": "./.claude-plugin/icon.png",
+  "repository": "https://github.com/Redactmark/redactmark-mcp",
+  "keywords": ["privacy", "pii", "redaction", "secrets", "pdf", "word", "excel", "csv", "ocr"],
+  "documentationUrl": "https://redactmark.app/ai-tools/",
+  "supportUrl": "https://github.com/Redactmark/redactmark-mcp/issues",
+  "privacyPolicyUrl": "https://redactmark.app/privacy/",
+  "termsOfServiceUrl": "https://redactmark.app/terms/",
+  "network": { "hosts": ["api.polar.sh", "registry.npmjs.org"] },
+  "userConfig": {
+    "license_key": {
+      "type": "string",
+      "title": "Redactmark license key",
+      "description": "The key from your Redactmark receipt email (Pro, Lifetime or 30-Day Pass). Leave empty if you already ran npx @redactmark/mcp setup on this computer.",
+      "sensitive": true
+    },
+    "folder": {
+      "type": "directory",
+      "title": "Folder to protect",
+      "description": "The folder Redactmark may read and redact in. Leave empty to use the folders chosen in setup, or the folders your app shares with it."
+    }
+  }
+}
