@@ -6,6 +6,6 @@ This listing contains the skill only. When the Redactmark tools are available in
 
 ## What leaves your computer
 
-This skill sends nothing anywhere, runs no code and installs nothing.
+This skill sends nothing anywhere and runs no code.
 
 Pricing: https://redactmark.app/pricing/ · Support: support@redactmark.app
