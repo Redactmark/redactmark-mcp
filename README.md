@@ -56,9 +56,15 @@ use a local server like this one.
 This repository is also a plugin for Claude Code and Cursor: the MCP server, plus a skill that
 tells the AI to read sensitive files through Redactmark.
 
-- **Claude Code:** once it is listed in the plugin directory, run `/plugin install redactmark`.
-  Until then, try it from a copy of this repository: `git clone
-  https://github.com/Redactmark/redactmark-mcp`, then `claude --plugin-dir ./redactmark-mcp`.
+- **Claude Code:** install it from this repository in one step:
+
+  ```
+  /plugin install redactmark --marketplace Redactmark/redactmark-mcp
+  ```
+
+  or in two: `/plugin marketplace add Redactmark/redactmark-mcp`, then
+  `/plugin install redactmark@redactmark`. Once it is listed in the plugin directory,
+  `/plugin install redactmark` works too.
 - **Cursor and other apps:** add it from their plugin or MCP directory, or run
   `npx @redactmark/mcp setup`, which adds the server to every AI app it finds.
 
