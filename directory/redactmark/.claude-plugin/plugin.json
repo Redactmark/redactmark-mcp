@@ -1,0 +1,19 @@
+{
+  "name": "redactmark",
+  "displayName": "Redactmark",
+  "version": "0.2.2",
+  "description": "Keep personal data and secrets out of the conversation: Claude reads, redacts and checks your files through Redactmark, which runs on your computer and hands back placeholders instead of names, IDs and keys.",
+  "author": {
+    "name": "Redactmark",
+    "email": "support@redactmark.app",
+    "url": "https://redactmark.app"
+  },
+  "homepage": "https://redactmark.app/ai-tools/",
+  "repository": "https://github.com/Redactmark/redactmark-mcp",
+  "keywords": ["privacy", "pii", "redaction", "secrets", "pdf", "word", "excel", "csv"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://redactmark.app/ai-tools/",
+  "supportUrl": "https://github.com/Redactmark/redactmark-mcp/issues",
+  "privacyPolicyUrl": "https://redactmark.app/privacy/",
+  "termsOfServiceUrl": "https://redactmark.app/terms/"
+}
