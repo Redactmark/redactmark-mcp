@@ -10,7 +10,8 @@ gets the same placeholder, so the AI can still reason about the document. Real v
 ever written into files on your disk.
 
 - **Runs on your computer.** Your files are not uploaded anywhere.
-- **Works on** text, code, CSV, JSON, Word (.docx), PDF (including scanned pages) and pictures
+- **Works on** text, log, code and config files (any plain-text file, UTF-8 or UTF-16), JSON,
+  Word (.docx), Excel (.xlsx, .xlsm), CSV and TSV, PDF (including scanned pages) and pictures
   (PNG, JPG, WebP).
 - **One-step setup** for the AI apps already on your computer.
 
@@ -22,8 +23,9 @@ Website and docs: https://redactmark.app/ai-tools/
 
 ## Set up
 
-Needs Node.js 22.13 or later and a Redactmark plan that includes AI tools (Pro monthly or yearly,
-or Lifetime). See [pricing](https://redactmark.app/pricing/).
+Needs Node.js 22.13 or later and a paid Redactmark plan: a Pro plan (monthly or yearly), Lifetime
+or a 30-Day Pass, which works until its end date. It runs on Windows, macOS and Linux. See
+[pricing](https://redactmark.app/pricing/).
 
 ```
 npx @redactmark/mcp setup
@@ -49,16 +51,31 @@ Then restart the AI apps.
 Regular ChatGPT chat and the Gemini web app only connect to remote servers, so they cannot
 use a local server like this one.
 
+## Install as a plugin
+
+This repository is also a plugin for Claude Code and Cursor: the MCP server, plus a skill that
+tells the AI to read sensitive files through Redactmark.
+
+- **Claude Code:** once it is listed in the plugin directory, run `/plugin install redactmark`.
+  Until then, try it from a copy of this repository: `git clone
+  https://github.com/Redactmark/redactmark-mcp`, then `claude --plugin-dir ./redactmark-mcp`.
+- **Cursor and other apps:** add it from their plugin or MCP directory, or run
+  `npx @redactmark/mcp setup`, which adds the server to every AI app it finds.
+
+When the plugin is enabled, it asks for your license key and the folder to protect. Both may be
+left empty if you already ran `npx @redactmark/mcp setup` on this computer: the key and folders
+saved there are used. The key is stored by the app as a secret setting, not in this repository.
+
 ## Tools
 
 | Tool | What it does |
 | --- | --- |
-| `read_sanitized_file` | Read a text, code, CSV, JSON, Word, PDF or picture file with values replaced by placeholders |
+| `read_sanitized_file` | Read a text, code, CSV, JSON, Word, Excel, PDF or picture file with values replaced by placeholders. Long files come in pages |
 | `sanitize_text` | Mask a piece of text with the same placeholders |
 | `list_placeholders` | Placeholders handed out so far (never the values), the plan and the allowed folders |
 | `write_rehydrated_file` | Save text with the real values put back, to disk only. Secrets stay masked unless `.redactmark.json` says `"restoreSecrets": true` |
 | `find_pii` | Each match as placeholder, type and line |
-| `redact_file` | A redacted copy of a text, Word, PDF or picture file, checked by reading it back. The original is never changed. PDFs are rebuilt from page pictures with black boxes burned in. Scanned pages, screenshots and pictures inside Word files are read on your computer, and text found in them is painted over |
+| `redact_file` | A redacted copy of a text, Word, Excel, CSV, PDF or picture file, checked by reading it back. The original is never changed. PDFs are rebuilt from page pictures with black boxes burned in. Scanned pages, screenshots and pictures inside Word files are read on your computer, and text found in them is painted over |
 | `verify_redaction` | Scan a redacted copy again and confirm nothing from the original survives, including hidden Word parts and pictures |
 
 The server only touches files inside the folders you give it (or the AI app's own folder
@@ -98,14 +115,19 @@ Redactmark only protects files read through it. In Claude Code, add this to
 
 ## What leaves your computer
 
-Nothing from your files. The server makes two small network calls: the license check (your
-key, sent to our payment provider, at most daily, with 30 days of offline grace) and, at most
-daily, a look at the npm registry for a newer version. Set `REDACTMARK_NO_UPDATE_CHECK=1` to
-turn the second one off.
+Nothing from your files: file contents, masked text and placeholders' real values never leave
+your computer. The server makes two small network calls:
+
+- **The license check**, to `api.polar.sh` (our payment provider): your license key and an
+  activation ID, at most once a day, with 30 days of offline grace.
+- **The version check**, to `registry.npmjs.org`: a look at the newest version number, at most
+  once a day. Set `REDACTMARK_NO_UPDATE_CHECK=1` to turn it off.
+
+Starting it with `npx` also downloads the package from npm the first time.
 
 ## License
 
 Paid plans only: without a valid key every tool answers with a short message and a link to
-the pricing page. The license ships with the package: see `LICENSE.md` in [@redactmark/mcp on npm](https://www.npmjs.com/package/@redactmark/mcp?activeTab=code).
+the pricing page. See [LICENSE](LICENSE); it also ships with the package as `LICENSE.md`.
 
 Questions or problems: support@redactmark.app, or open an issue here.
