@@ -26,8 +26,8 @@ The software runs on your computer. It does not send your files, their contents 
 about them to us or anyone else. It makes two kinds of network request, at most once a day
 each: the license check, which sends your key, our Polar organization ID and a device label
 (such as your computer's name) to Polar, our payment provider; and a version check, which
-asks the public npm registry for the newest version number and sends nothing about you.
-Setting REDACTMARK_NO_UPDATE_CHECK=1 turns the version check off. Without a key, and with
+asks the public package registry for the newest version number and sends nothing about you.
+The version check can be turned off, as the documentation describes. Without a key, and with
 the version check off, it makes no network requests at all.
 
 ## 4. It is an assistant, not a guarantee

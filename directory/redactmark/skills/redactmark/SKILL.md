@@ -1,6 +1,6 @@
 ---
 name: redactmark
-description: Use when a task involves reading, summarizing, sharing or editing files that may hold personal data or secrets (contracts, letters, HR or medical records, bank statements, spreadsheets, logs, .env and config files), or when the user asks to redact, anonymize, mask or check a file. Explains how to use Redactmark's tools, and what to do when they aren't available.
+description: Use when a task involves reading, summarizing, sharing or editing files that may hold personal data or secrets (contracts, letters, HR or medical records, bank statements, spreadsheets, logs, environment and config files), or when the user asks to redact, anonymize, mask or check a file. Explains how to use Redactmark's tools, and what to do when they aren't available.
 ---
 
 # Working with sensitive files through Redactmark
@@ -20,7 +20,7 @@ Don't open sensitive files in full yourself just because these tools aren't ther
 
 ### If the tools are there
 
-- In the folders Redactmark protects, read files with `read_sanitized_file`, never with a plain file-read tool, shell command or editor view. Reading a file directly puts the real values into the conversation, and that can't be undone.
+- In the folders Redactmark protects, read files with `read_sanitized_file`, never with a plain file-read tool, terminal or editor view. Reading a file directly puts the real values into the conversation, and that can't be undone.
 - Work with the placeholders as if they were the values. Never guess, reconstruct or ask the user to paste the real values.
 - To give the user something written with placeholders, such as a reply letter, save it with `write_rehydrated_file`: Redactmark puts the real values back on disk, outside the conversation.
 - If a tool says the plan is missing or has ended, tell the user and point them to https://redactmark.app/pricing/.
