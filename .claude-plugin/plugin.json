@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "redactmark",
   "displayName": "Redactmark",
-  "version": "0.2.2",
+  "version": "0.2.5",
   "description": "Read, redact and check files without the AI seeing personal data or secrets. Names, SSNs, emails, API keys and more come back as placeholders. Runs locally; file contents never leave your computer.",
   "author": {
     "name": "Redactmark",
