@@ -12,7 +12,7 @@
       "name": "redactmark",
       "source": "./",
       "description": "Read, redact and check files without the AI seeing personal data or secrets. Runs locally; file contents never leave your computer.",
-      "version": "0.2.5",
+      "version": "0.3.1",
       "category": "security",
       "homepage": "https://redactmark.app/ai-tools/"
     }

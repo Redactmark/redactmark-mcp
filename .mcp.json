@@ -3,7 +3,7 @@
     "redactmark": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@redactmark/mcp@0.2.5", "--root", "${user_config.folder}"],
+      "args": ["-y", "@redactmark/mcp@0.3.1", "--root", "${user_config.folder}"],
       "env": {
         "REDACTMARK_LICENSE_KEY": "${user_config.license_key}"
       }
